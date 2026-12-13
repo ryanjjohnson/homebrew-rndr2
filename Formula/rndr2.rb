@@ -6,23 +6,23 @@ class Rndr2 < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.1/rndr2-darwin-arm64"
-      sha256 "8e08f524e967a6adb2914c2970dd8ee1022b274cdcc9fc95eef793c933eeda12"
+      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.2/rndr2-darwin-arm64"
+      sha256 "0a1b7ae46295a725f93c54bf009223cad431a0ecc1e6e89347751638bd697fe0"
     end
     on_intel do
-      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.1/rndr2-darwin-amd64"
-      sha256 "8beab7f1ca85b87df15eee4307483d5bbe7dd3e565cd6d36aac26765376126ee"
+      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.2/rndr2-darwin-amd64"
+      sha256 "1635d5a567a13f29d509588c8dec08132d8e835a40a9217c4317551c48a62f2d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.1/rndr2-linux-arm64"
-      sha256 "c71f82a1a61b9e495cdb0c0b2fd78caf2c58d340e9854a57c1adafccb589d173"
+      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.2/rndr2-linux-arm64"
+      sha256 "a00bb3112de66108b5279556003691ca28a466ade409b43de6b417b2e4c403cf"
     end
     on_intel do
-      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.1/rndr2-linux-amd64"
-      sha256 "d1f18bdf0cea8fba112c70397b06c18fd62352c4087928a1c790f70aa92903a9"
+      url "https://github.com/ryanjjohnson/rndr2/releases/download/v0.1.2/rndr2-linux-amd64"
+      sha256 "c2bf28133b8da1cc182db5d6b2b9d508cfbaa82df1f1f21f99fe47869f9be29f"
     end
   end
 
