@@ -1,0 +1,74 @@
+name: test
+
+# Installs and tests the formula on every platform rndr2 ships binaries for.
+# The manual fallback job re-runs the update script, for releases the
+# automatic tap update ever missed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Formula/**'
+      - '.github/workflows/test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Tap and trust
+        run: |
+          brew tap ryanjjohnson/rndr2
+          # Homebrew 6 and newer refuse to load formulas from untrusted
+          # taps; trust this one when the feature exists.
+          if brew help trust >/dev/null 2>&1
+          then
+            brew trust ryanjjohnson/rndr2
+          fi
+      - name: Install rndr2
+        run: brew install ryanjjohnson/rndr2/rndr2
+      - name: Run the formula test
+        run: brew test ryanjjohnson/rndr2/rndr2
+
+  update-fallback:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the update script
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./update-formula.sh
+      - name: Push the formula if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- Formula/rndr2.rb
+          then
+            echo "formula unchanged"
+            exit 0
+          fi
+          tag=$(gh release view --repo ryanjjohnson/rndr2 --json tagName --jq .tagName)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/rndr2.rb
+          git commit -m "rndr2 ${tag}"
+          git push origin main
